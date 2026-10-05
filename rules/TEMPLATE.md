@@ -5,7 +5,8 @@ status: proposed        # proposed | adopted | retired
 kind: non-functional    # functional | non-functional
 model_dependent: false  # モデルが良くなれば不要になるか
 knowable: false         # モデルが指示なしで知り得る情報か
-placement: hook         # hook | on-demand | workflow | evaluator | always-loaded
+zone: delegate          # delegate(任せる) | report(任せるが報告させる) | approve(承認を要する) | prohibit(任せない)
+placement: hook         # hook | on-demand | workflow | evaluator | always-loaded | permission
 check: deterministic    # deterministic | judgment | mixed
 assumed_model: ""       # 採否を判断した時点のモデル
 decided_on: ""          # 採否を判断した日(YYYY-MM-DD)
@@ -38,9 +39,10 @@ eval_tasks: []          # 評価に使うタスクの ID(evaluation/tasks/ で�
 - **判断が必要な検査**: 評価者に確認させる観点
 - **判定できないこと**: この方法では捕まえられない抜け道
 
-## 置き場所
+## 領域と置き場所
 
-[`taxonomy.md`](../taxonomy.md) の対応表のどれに当たるかと、その理由を書きます。
+- **領域**: このルールが扱う決定を、境界の四つの領域のどれに置くかと、その理由を書きます。領域の定義は [`principles/00-responsibility-boundary.md`](../principles/00-responsibility-boundary.md) を参照してください。
+- **置き場所**: [`taxonomy.md`](../taxonomy.md) の対応表のどれに当たるかと、その理由を書きます。
 
 ## コスト
 
