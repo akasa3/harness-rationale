@@ -12,20 +12,22 @@
 
 ## 根拠
 
-- フルのハーネスは、単独実行に比べて20倍を超える費用がかかった例が報告されています[^harness-design]。
+- フルのハーネスは、単独実行に比べて20倍を超える費用がかかった例が報告されています。これは Opus 4.5 での計測で、元の記事は、費用は20倍を超えたものの、出力の質の差はすぐに分かるほど大きかったと述べています[^harness-design]。
 - コーディングエージェントのハーネスを自動で進化させた研究では、効果があったのはツール、ミドルウェア、メモリで、システムプロンプトだけを進化させると成績はかえって下がりました[^zhang]。
 - 進化を続けるとハーネスが肥大化し、成績が途中から下がった例もあります[^zhang]。増やす方向の圧力しかない仕組みは、いずれ悪化します。
 - ハーネスの探索を多目的に行い、精度とコストの両立点を選べるようにした研究があります[^meta-harness]。
 
 ## ここから導かれる運用
 
-- **採用基準を二つに絞る。**
+- **採用基準を三つに絞る。**
   - 品質が同等以上で、コストが下がる
   - 非機能的な指標が改善し、コストの増加が許容範囲に収まる
+  - 機能的な品質が改善し、コストの増加が許容範囲に収まる。例: モデル単独では確実にこなせない課題で、完成した成果物に1回だけ完了確認をかける場合[^harness-design][^unhobbling]
 - **削除も同じ手順で判定する。** 追加の審査だけがあり削除の審査がないと、ハーネスは増える一方になります。
-- **置き場所でコストを下げる。** 常時読み込むのは常時必要な事実だけにし、機械的に判定できるものは hook へ、特定の場面でだけ必要な手順は必要時に読み込む形へ移します。
+- **置き場所でコストを下げる。** 常時読み込むのは常時必要な事実だけにし、機械的に判定できる検査は hook へ、特定の場面でだけ必要な手順は必要時に読み込む形へ移します。何を強制の対象にするかは [`02-enforce-by-structure.md`](02-enforce-by-structure.md) を参照してください。
 - **評価者は必要な場面でだけ使う。** 変更の規模や性質に応じて、起動するレビュー観点を選びます。
 
 [^harness-design]: Anthropic, "Harness design for long-running application development" (2026-03). [`references.md`](../references.md) 参照。
 [^zhang]: Jiaxin Zhang, "Self-Evolving Agentic Harnesses" (2026-06)。Agentic Harness Engineering と Adaptive Auto-Harness の結果として紹介されています。
 [^meta-harness]: Lee et al., "Meta-Harness: End-to-End Optimization of Model Harnesses" (2026).
+[^unhobbling]: Anthropic, "Unhobbling agent harnesses" (2026-12)。途中段階ではなく完成した成果物に、完了基準で確認をかけるよう勧めています。[`references.md`](../references.md) 参照。

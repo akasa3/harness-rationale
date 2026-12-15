@@ -1,6 +1,6 @@
 # 参照
 
-このリポジトリの記述が依拠している論文・記事です。閲覧時期は2026年10月です。
+このリポジトリの記述が依拠している論文・記事です。閲覧時期は2026年10月です。2026年12月に足した資料は、各項目に閲覧時期を記します。
 
 ## Anthropic の記事・資料
 
@@ -12,6 +12,15 @@
   - ループの四分類(ターン型、ゴール型、時間型、プロアクティブ型)。
 - [Orchestrate subagents at scale with dynamic workflows](https://code.claude.com/docs/en/workflows)
   - スクリプトで多数のサブエージェントを段取りする仕組み。
+- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (2026-12 閲覧)
+  - 例外のない規則だけを hook や権限で強制し、強制する数を小さく保つという基準。prompt 型や agent 型の hook は決定的ではないという注意。
+- [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12、同月閲覧)
+  - 完成した成果物への完了確認。数値は窓口業務を使った小規模な実験によるもの。
+
+## OpenAI の資料
+
+- [Hooks (Codex のドキュメント)](https://learn.chatgpt.com/docs/hooks) (2026-12 閲覧)
+  - hook には傍受できない経路があり、完全な強制の境界ではないという注意。
 
 ## まとめ記事
 
