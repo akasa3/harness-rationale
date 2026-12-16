@@ -1072,3 +1072,16 @@ claims:
       - https://claude.dev/blog/unhobbling-agent-harnesses/
     checked_on: ""
     confirmed: true
+
+  - id: C-0080
+    file: principles/00-responsibility-boundary.md
+    section: 境目が動く条件
+    quote: "自動で承認したものは、どの基準で承認したかを残し、人間の承認と区別できるように記録します。"
+    statement: "自動で承認したものは、どの基準で承認したかを残し、人間の承認と区別できるように記録する。承認の記録は、エージェントが書き換えられないようにする。"
+    reason: "区別できないと、誰がどの判断で通したのかを、人間が後から説明できず、結果に責任を持てないため。エージェントが記録を書き換えられると、承認を偽造できる。"
+    origin: [inference, official]
+    kind: requirement
+    sources:
+      - https://claude.dev/blog/solving-code-review-at-anthropic/
+    checked_on: ""
+    confirmed: true
