@@ -16,8 +16,8 @@
 - **行動の規則は、例外のないものだけを強制する。** 例外のない規則は、hook、権限の設定、CI で強制します。機械的に判定できても、例外や好みのある指針(例: 命名の好み、関数の行数の上限)は強制せず、文章のまま残して、適用はモデルの判断に任せます。強制する数は小さく保ちます[^best-practices]。hook には傍受できない経路があり、完全な強制の境界ではないとされています[^codex-hooks]。そのため、権限の設定やサンドボックスと重ねます。
 - **証拠なしに「完了」と書けないようにする。** 全項目を未達から始め、証拠を確認するまで結果の書き換えを拒否する構成が一例です[^cwc]。
 - **作業者と判定者を分ける。** 判定者には書き込み権限を与えず、作業の経緯を知らない別のコンテキストで判定させます[^cwc]。
-- **判定の仕組みは、エージェントが編集できない場所に置く。** 判定スクリプトや評価基準を作業対象と同じ権限下に置くと、すり抜けの余地が生まれます。
-- **決定的な検査を先に、非決定的な検査を後に。** 一つのゲートに両方の観点がある場合、決定的な観点で失敗したら非決定的な観点(エージェントによるレビュー)は呼びません。
+- **判定の仕組みは、エージェントが編集できない場所に置く。** 判定スクリプトや評価基準を作業対象と同じ権限下に置くと、すり抜けの余地が生まれます。判定の仕組みを変えるときは、人間が承認します([`00-responsibility-boundary.md`](00-responsibility-boundary.md) を参照)。
+- **決定的な検査を先に、非決定的な検査を後に。** 一つのゲートに両方の観点がある場合、決定的な観点で失敗したら非決定的な観点(エージェントによるレビュー)は呼びません[^secure-code]。
 
 ## 例: フェーズごとのコミット
 
@@ -29,4 +29,5 @@
 [^harness-design]: Anthropic, "Harness design for long-running application development" (2026-03).
 [^zhang]: Jiaxin Zhang, "Self-Evolving Agentic Harnesses" (2026-06)。Darwin Gödel Machine の事例として紹介されています。
 [^best-practices]: Anthropic, "Best practices for Claude Code" の "Deterministic and non-deterministic instructions" と "Enforce the rules that can't have exceptions" の節 (2026-12 閲覧)。[`references.md`](../references.md) 参照。
+[^secure-code]: Anthropic, "Using LLMs to secure source code" (2026-05)。パッチの検証を、最も安いものから順に、ビルドとテスト、再現、回帰の確認、エージェントによる再攻撃と並べています。原典が述べるのは検査の順序までです。前の検査で失敗したら後の検査を呼ばないという部分は、費用から考えた筆者の推論です。[`references.md`](../references.md) 参照。
 [^codex-hooks]: OpenAI, "Hooks" (Codex のドキュメント) の "Tool coverage" の節 (2026-12 閲覧)。[`references.md`](../references.md) 参照。
