@@ -22,21 +22,27 @@
 
 ## ここから導かれる運用
 
-- **採用基準を三つに絞る。**
-  - 品質が同等以上で、コストが下がる
-  - 非機能的な指標が改善し、コストの増加が許容範囲に収まる
-  - 機能的な品質が改善し、コストの増加が許容範囲に収まる。例: モデル単独では確実にこなせない課題に評価者をかける場合[^harness-design]。かけ方は下の「評価者は必要な場面でだけ使う」を参照してください
+- **採用の基準は、目的ごとに、測る前に決める。** 何を測れば良し悪しが分かるかは、部品の目的によって変わるためです[^evals]。次の四つを、測る前に書きます。
+  - 目的と仮説: どの失敗を、どう減らすと見込むか
+  - 目的を測る指標と、合格とする値
+  - 下げてはいけないもの: 目的のほかの品質
+  - コストの増加の上限
+- **結果を見てから、基準や指標を変えない。** 結果に合わせて、都合のよい指標を選べてしまうためです。変えるときは、人間が承認して測り直します。
 - **削除も同じ手順で判定する。** 追加の審査だけがあり削除の審査がないと、ハーネスは増える一方になります。
 - **置き場所でコストを下げる。** 常時読み込むのは常時必要な事実だけにし、機械的に判定できる検査は hook へ、特定の場面でだけ必要な手順は必要時に読み込む形へ移します。何を強制の対象にするかは [`02-enforce-by-structure.md`](02-enforce-by-structure.md) を参照してください。
 - **評価者は必要な場面でだけ使う。** 評価者がいつコストに見合うかは、課題とモデルの能力の関係で決まります([`01-components-are-assumptions.md`](01-components-are-assumptions.md) を参照)。使うときは次のようにします。
   - 完成した成果物の単位でかけ、途中段階では回しません。不合格なら具体的な失敗を返し、差し戻しの回数に上限を置きます[^unhobbling]。
-  - 評価者に観点の一覧は渡しません。渡すのは、照らし合わせる基準(仕様、受け入れ条件)と、外す範囲(文体や、CI がすでに強制しているもの)です。文体を外す点は公式のガイドの例に沿っています[^best-practices]。観点の一覧を渡さない点と、CI が強制するものを外す点は、筆者の考えです。
+  - 評価者に渡すのは、照らし合わせる基準(仕様、受け入れ条件)、プロジェクト固有の確認事項、外す範囲(文体や、CI がすでに強制しているもの)です。文体を外す点は公式のガイドの例に沿っています[^best-practices]。プロジェクト固有の確認事項は、モデルが知り得ないので、短く絞って渡します。CI がすでに強制しているものは、確認の範囲から外します。どちらも公式の手引きに沿っています[^review-rules]。
+  - 一般的な観点の一覧(可読性、性能など)は渡しません。モデルがすでに知っていて、一覧にすると、そこにないものを見落としやすくなると考えるためです。これは筆者の考えで、効果は未検証です。
   - 指摘は、正しさに影響する重大なものに絞らせます。出た指摘をすべて直すことはしません。問題を探すよう頼まれた評価者は必ず何かを見つけるので、すべて直すと、余計な抽象の層や起こりえない場合のテストが増えるためです[^best-practices]。
   - 確認は、差分そのものが正しいかと、仕様に合っているかの2種類に分けます[^best-practices]。
-  - 変更の規模やリスクに応じて、レビューの深さを選びます。これは筆者の考えで、規模やリスクとの具体的な対応づけは実装に任せます。
+  - 変更のリスクに応じて、レビューの深さを選びます。リスクは、どこを変えたかと、誤りを見逃したときの損失で見ます。規模は補助の目安とし、小さい変更でもリスクが高ければ深く見ます。公式の資料も、レビューの手間をリスクに合わせるよう勧めています[^review-risk]。具体的な対応づけは実装に任せます。
 
 [^harness-design]: Anthropic, "Harness design for long-running application development" (2026-03). [`references.md`](../references.md) 参照。
 [^zhang]: Jiaxin Zhang, "Self-Evolving Agentic Harnesses" (2026-06)。Agentic Harness Engineering と Adaptive Auto-Harness の結果として紹介されています。
 [^meta-harness]: Lee et al., "Meta-Harness: End-to-End Optimization of Model Harnesses" (2026).
 [^unhobbling]: Anthropic, "Unhobbling agent harnesses" (2026-12)。システムプロンプトの削減は "Telling Claude how to solve problems" の節にあります。評価のかけ方は "Adding and removing structure" の節の指針で、完成した成果物に明確な完了基準で確認をかけること、具体的な失敗を返して再試行を制限すること、途中段階のレビューを避けることを勧めています。[`references.md`](../references.md) 参照。
 [^best-practices]: Anthropic, "Best practices for Claude Code" の "Give Claude a check to run" と "Review against your spec" の節 (2026-12 閲覧)。原典は、仕様と照らし合わせるレビューの例で、文体を外し、正しさに影響する指摘だけを返させています。また、すべての指摘を直すと余計な抽象やテストが増えると注意し、一般的なバグ探しのレビューと、仕様に照らしたレビューを分けて説明しています。[`references.md`](../references.md) 参照。
+[^evals]: Anthropic, "Define success criteria and build evaluations" は、基準を具体的で測れる、目的に沿ったものにするよう勧めています。Anthropic, "Demystifying evals for AI agents" (2026-01) は、変更がほかを壊していないかを確かめる評価も合わせて行うとしています。OpenAI, "Evaluation best practices" は、評価の目的を決めてから指標を決め、汎用的すぎる指標に頼らないよう勧めています (いずれも 2026-12 閲覧)。[`references.md`](../references.md) 参照。
+[^review-rules]: Anthropic, "Customize Code Review" は、CI がすでに強制しているものを報告しない例と、リポジトリ固有の確認事項を足す例を示しています。OpenAI, "Review GitHub pull requests with Codex" は、リポジトリ固有の短い規則を二つか三つから始め、書式や lint は CI に残すよう勧めています (いずれも 2026-12 閲覧)。[`references.md`](../references.md) 参照。
+[^review-risk]: Anthropic, "How the Claude Code team does code review" (2026-10) は、日常の変更は素早く、見逃したバグの損失が大きいところは深く見るよう勧めています。リスクは変更の内容から決めています。Anthropic, "Code Review" (Claude Code のドキュメント、2026-12 閲覧) は、深さを三段階から選べ、深いほど費用が増えると説明しています。[`references.md`](../references.md) 参照。
