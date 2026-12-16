@@ -23,7 +23,7 @@
 
 テスト駆動の各段階(失敗するテスト、通過させる実装、整理)でコミットさせると、その履歴が検査の証拠になります。たとえば「実装の段階でテストが書き換えられていないか」は履歴から機械的に判定できます。
 
-ここで価値があるのは手順の規律そのものではなく、履歴として残る証拠です。これは筆者の考えで、効果は未検証です。
+ここで価値があるのは、手順を守ること自体ではなく、テストが実装より前にあり、その後に変えられていないという証拠です。公式の手引きも、バグの修正で、失敗するテストを先にコミットし、その後に書き換えられなかったことを、直った証明としています[^sdlc-playbook]。対象は、作業の前に承認した受け入れ検査と、バグの修正で先に書く再現のテストです。エージェントが実装のために書いた内部のテストの扱いは、[`06-automate-with-quality.md`](06-automate-with-quality.md) の「要求と受け入れ検査」を参照してください。証拠として使うには、エージェントが履歴を書き換えられないようにする必要があります。段階ごとのコミットを検査に使うことは筆者の考えで、効果は未検証です。
 
 [^cwc]: Anthropic, "Harness Primitives for Long-Running Claude Agents" (cwc-long-running-agents). [`references.md`](../references.md) 参照。
 [^harness-design]: Anthropic, "Harness design for long-running application development" (2026-03).
@@ -31,3 +31,4 @@
 [^best-practices]: Anthropic, "Best practices for Claude Code" の "Deterministic and non-deterministic instructions" と "Enforce the rules that can't have exceptions" の節 (2026-12 閲覧)。[`references.md`](../references.md) 参照。
 [^secure-code]: Anthropic, "Using LLMs to secure source code" (2026-05)。パッチの検証を、最も安いものから順に、ビルドとテスト、再現、回帰の確認、エージェントによる再攻撃と並べています。原典が述べるのは検査の順序までです。前の検査で失敗したら後の検査を呼ばないという部分は、費用から考えた筆者の推論です。[`references.md`](../references.md) 参照。
 [^codex-hooks]: OpenAI, "Hooks" (Codex のドキュメント) の "Tool coverage" の節 (2026-12 閲覧)。[`references.md`](../references.md) 参照。
+[^sdlc-playbook]: Anthropic, "The AI-native SDLC playbook" (2026-08) の Stage 4 (Test) の節 (2026-12 閲覧)。書き換えを防ぐ手段としては、テストのファイルの編集を hook で止めることか、差分のレビューでテストに触れた変更をはねることを挙げています。[`references.md`](../references.md) 参照。
