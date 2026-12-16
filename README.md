@@ -6,6 +6,12 @@
 
 ハーネスそのもの(ルールファイル、hook、スクリプト)は置きません。置くのは、ルールを採用する理由、外す理由、その判断の根拠です。
 
+## 実装との役割の分担
+
+ここに置くのは、ハーネスの要件と高水準の仕様です。skill や plugin などの実装は別のリポジトリで管理し、実装の側からこのリポジトリを参照します。このリポジトリから実装は参照しません。
+
+ここに記録する評価タスクは、ハーネスの実装を任せるときの受け入れ条件になります。強制の仕組みを採るかどうかは、人間が承認します。採否の決め方は [`principles/05-decide-by-measurement.md`](principles/05-decide-by-measurement.md) を参照してください。
+
 ## なぜ記録するのか
 
 ハーネスのルールは、放置すると増える一方になります。理由が記録されていないルールは、後から外してよいか誰にも判断できないからです。
@@ -43,7 +49,7 @@
 ## 読み方
 
 - まず [`principles/00-responsibility-boundary.md`](principles/00-responsibility-boundary.md) を読んでください。ハーネスが何のためにあるかを書いています。
-- 続けて [`principles/`](principles/) を番号順に読むと、そのための手段としての考え方が分かります。
+- 続けて [`principles/`](principles/) を番号順に読むと、そのための手段としての考え方が分かります。[`principles/06-automate-with-quality.md`](principles/06-automate-with-quality.md) には、出発点の仮説と、自動化や並列化の要件を書いています。
 - 個々のルールをどこに置くかは [`taxonomy.md`](taxonomy.md) を参照してください。
 
 ## 前提と範囲
