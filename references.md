@@ -25,6 +25,8 @@
   - サブエージェントとメインの会話の使い分け。
 - [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees) (2026-12 閲覧)
   - 並列のセッションごとに作業ディレクトリを分け、編集の衝突を避ける方法。
+- [Configure permissions](https://code.claude.com/docs/en/permissions) (2026-12 閲覧)
+  - コマンドの規則は書かれた文字列に対して働き、プログラムに対するセキュリティの境界ではないという注意。
 
 ## OpenAI の資料
 

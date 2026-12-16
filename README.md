@@ -23,16 +23,17 @@
 | パス | 内容 |
 | --- | --- |
 | [`principles/`](principles/) | 根本にある思想。1件1ファイル |
+| [`principles/claims.yaml`](principles/claims.yaml) | 原則の文書に書かれた考えの一覧。公式の情報との照合に使う |
 | [`taxonomy.md`](taxonomy.md) | ルールの分類軸と、分類から置き場所を決める対応表 |
 | [`rules/`](rules/) | ルール1件ごとの記録(防ぎたい失敗、判定方法、採否の根拠)。書式は [`rules/TEMPLATE.md`](rules/TEMPLATE.md) |
 | [`failures/`](failures/) | 防ぎたい失敗の記録。書式は [`failures/TEMPLATE.md`](failures/TEMPLATE.md) |
 | [`evaluation/tasks/`](evaluation/tasks/) | 評価に使うタスクの記録。書式は [`evaluation/tasks/TEMPLATE.md`](evaluation/tasks/TEMPLATE.md) |
-| `decisions/` | 採否の判断記録。今後追加 |
+| [`decisions/`](decisions/) | 考えと出典が食い違ったときの判断記録。書式は [`decisions/TEMPLATE.md`](decisions/TEMPLATE.md)。ルールの採否はルールの記録に書く |
 | [`references.md`](references.md) | 参照した論文・記事 |
 
 ## 記録どうしの依存関係
 
-三種類の記録は、次の向きにだけ参照します。逆向きの参照は書きません。
+失敗、タスク、ルールの三種類の記録は、次の向きにだけ参照します。逆向きの参照は書きません。
 
 ```
 失敗 ← タスク   (タスクは、誘発する失敗を参照する)
@@ -45,6 +46,15 @@
 - **ルール**は失敗とタスクを参照します。ルールは採用や廃止で入れ替わるので、参照される側には置きません。
 
 あるルールをどのタスクで評価できるかは、同じ失敗を参照しているタスクとして引けます。
+
+考えの一覧と判断記録も、次の向きにだけ参照します。
+
+```
+原則の文書 ← 考えの一覧 ← 判断記録
+```
+
+- **考えの一覧**は、原則の文書を参照します。原則の文書の側からは、一覧を参照しません。この README の構成の表は、置き場所を案内するだけです。
+- **判断記録**は、考えの一覧を参照します。一覧の側からは、判断記録を参照しません。
 
 ## 読み方
 

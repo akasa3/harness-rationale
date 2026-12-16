@@ -1,0 +1,1017 @@
+# 考えの一覧
+#
+# 原則の文書(README.md、principles/、taxonomy.md)に書かれた「考え」を、1件ずつ番号を付けて並べたものです。
+# 考えを公式の情報と照らし合わせるときの入力に使います。照合では、文面ではなく statement と reason を突き合わせます。
+#
+# 参照の向き: この一覧が原則の文書を参照します。原則の文書の側からは、この一覧を参照しません。
+#
+# 各項目の意味:
+#   id          C-0001 からの連番。一度付けたら変えず、使い回しません
+#   file        考えが書かれた文書(リポジトリのルートからのパス)
+#   section     その文書の見出しの文言
+#   quote       本文にそのまま存在する短い文言。文書の変更を検知するために使います
+#   statement   考えを1文で。文書が述べる範囲を超えません
+#   reason      文書に書かれている理由。書かれていなければ空にします
+#   origin      出どころ。value(筆者の価値判断)、experience(筆者の運用経験)、
+#               inference(筆者の推論や未検証の考え)、official(Anthropic か OpenAI の公式)、
+#               external(論文や個人の記事)、
+#               unclear(文書から決められず、筆者の確認を待っている)
+#   kind        requirement(なぜ、何をするか。やり方が変わっても残るもの)か、means(具体的なやり方)
+#   sources     脚注が指す出典の URL(references.md に載っているもの)
+#   checked_on  公式の情報と照合した日(YYYY-MM-DD)
+#   confirmed   statement、reason、origin、kind を筆者が確認したか。確認が済むまで照合に使いません
+#   question    筆者に確かめたいことがある場合だけ書きます
+
+claims:
+  # README.md
+
+  - id: C-0001
+    file: README.md
+    section: なぜ記録するのか
+    quote: "理由が記録されていないルールは、後から外してよいか誰にも判断できないからです。"
+    statement: "ルールごとに、何の失敗を防ぐためか、その失敗はまだ起きるか、別の手段で防げていないかを問えるよう、採否の理由を記録する。"
+    reason: "ルールは放置すると増える一方になり、理由が記録されていないルールは、後から外してよいか誰にも判断できないため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0002
+    file: README.md
+    section: 実装との役割の分担
+    quote: "強制の仕組みを採るかどうかは、人間が承認します。"
+    statement: "強制の仕組みを採るかどうかは、人間が承認する。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0003
+    file: README.md
+    section: 記録どうしの依存関係
+    quote: "測定がそのルールに有利に偏り、代わりの手段と公平に比べられなくなる"
+    statement: "評価タスクは特定のルールを前提にせず、誘発する失敗だけに結びつけて定義する。"
+    reason: "特定のルールを前提にすると、測定がそのルールに有利に偏り、代わりの手段と公平に比べられなくなるため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  # principles/00-responsibility-boundary.md
+
+  - id: C-0004
+    file: principles/00-responsibility-boundary.md
+    section: 主張
+    quote: "エージェントに渡せるのは、作業と、その範囲での決定の権限です。"
+    statement: "判断と責任は人間の役割であり、エージェントに渡せるのは作業とその範囲での決定の権限で、成果物を説明する責任と判断そのものは常に人間に残る。"
+    reason: "エージェントが開発の多くを担うと人間は成果物のすべてを確認できなくなり、そのとき最も避けたいのは、エージェントを実行した人間が成果物の責任を担えなくなることであるため(「AI がやったので分かりません」は専門家としての責務の放棄)。"
+    origin: [value]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0005
+    file: principles/00-responsibility-boundary.md
+    section: 主張
+    quote: "そして、渡した範囲について、人間が後から説明できるだけの材料を必ず戻させることです。"
+    statement: "ハーネスの目的は、権限を渡す範囲の境界を定めて守らせ、渡した範囲について、人間がコードをすべて読まなくても自分の言葉で説明できるだけの材料を必ず戻させることである。"
+    reason: "境界を定めておくことで、エージェントに任せる範囲を広げられるため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0006
+    file: principles/00-responsibility-boundary.md
+    section: 境界の四つの領域
+    quote: "境界は一本の線ではなく、四つの領域に分かれます。"
+    statement: "境界は、任せる、任せるが報告させる、承認を要する、任せないの四つの領域に分かれ、それぞれに証拠、レポート、ゲート、権限の制限という仕組みが対応する。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0007
+    file: principles/00-responsibility-boundary.md
+    section: 境界の四つの領域
+    quote: "受け入れ条件の合否が変わるものや、利用者から見える振る舞いが変わるものがこれに当たります。"
+    statement: "実装の曖昧な点の解釈、受け入れ条件や外から見える契約に影響しない範囲での仕様からの逸脱、確かめられなかった点は「任せるが報告させる」に置き、受け入れ条件の合否や利用者から見える振る舞いが変わる要求の曖昧さと、受け入れ条件や判定の仕組みの変更は「承認を要する」に置く(案はエージェントが作り、採否は人間が決める)。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0008
+    file: principles/00-responsibility-boundary.md
+    section: 境目が動く条件
+    quote: "確かめられる範囲が、任せられる範囲の上限です。"
+    statement: "ある種類の作業を人間の確認が少ない側へ移せるのは、モデルの能力だけでなく、合否の基準を人間が書き、結果を検査や独立した判定で確かめられ、取り消せ、記録が残り、高リスクの範囲を外してあるときで、どこまで任せるかは作業の種類ごとに決め、確かめられる範囲を任せられる範囲の上限とする。"
+    reason: "条件のそろい方が作業の種類によって違うため(作業の種類ごとに決める理由)。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0009
+    file: principles/00-responsibility-boundary.md
+    section: 人間が関わり続ける決定
+    quote: "現時点で人間が関わり続けると考えているのは、個々の操作ではなく、次の種類の決定です。"
+    statement: "何を作るか(要求の受け入れ)、どの基準で通すか(受け入れ条件、承認の方針、人間を残す範囲、判定の仕組みの変更)、出してよいか(リリースの判断)の決定には、将来も人間が関わり続け、これらは「承認を要する」か「任せない」に置く(案や材料をエージェントが作ることは妨げない)。"
+    reason: ""
+    origin: [value]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0010
+    file: principles/00-responsibility-boundary.md
+    section: 人間が関わり続ける決定
+    quote: "ここでは、1件ごとの決定と、基準を決めることを区別します。"
+    statement: "決まった基準に照らした1件ごとの決定は条件がそろえば任せられることがあるが、リリースの判断は1件ごとでも、基準そのものを決めることも人間に残す。たとえばマージの承認は既定では「承認を要する」に置き、条件がそろった範囲では「任せるが報告させる」へ移せるが、マージがそのまま本番への反映になる運用ではリリースの判断と同じに扱う。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0011
+    file: principles/00-responsibility-boundary.md
+    section: 作業の前に承認するもの
+    quote: "要求も受け入れ条件も変えない小さな修正では、依頼そのものを承認とみなします。"
+    statement: "作業の前に人間が承認するのは要求、受け入れ条件、触ってよい範囲の三つで、実装の手順は承認の対象にせず報告にとどめる。承認が要るのは要求や受け入れ条件を決めるか変える作業と取り消しにくい作業で、それらを変えない小さな修正では依頼そのものを承認とみなす。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0012
+    file: principles/00-responsibility-boundary.md
+    section: 作業の前に承認するもの
+    quote: "承認した範囲の外への書き込みは、例外のない規則として強制します。"
+    statement: "承認した範囲の外への書き込みは例外のない規則として強制し、試作用に隔離した場所はどの作業でも触ってよい範囲に含める。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0013
+    file: principles/00-responsibility-boundary.md
+    section: 二つの失敗
+    quote: "ハーネスの良し悪しは、この二つを両立できているかで決まります。"
+    statement: "ハーネスの良し悪しは、無断の越境と過剰な確認という逆向きの二つの失敗を、両方とも避けられているかで決まる。"
+    reason: "無断の越境では人間が知らないまま責任を負い、過剰な確認では人間の負担が増えて任せる意味がなくなるため。何でも確認させれば越境は減るが、それでは目的を果たせない。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0014
+    file: principles/00-responsibility-boundary.md
+    section: 二つの失敗
+    quote: "確信の度合いは外から確かめられませんが、この三つは外から確かめられるからです。"
+    statement: "止まるかどうかは、エージェントの確信の度合いではなく、取り消しやすさ、影響の範囲、要求が変わるかどうかで決める。"
+    reason: "確信の度合いは外から確かめられないが、取り消しやすさ、影響の範囲、要求が変わるかどうかは外から確かめられるため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0015
+    file: principles/00-responsibility-boundary.md
+    section: 二つの失敗
+    quote: "取り消しにくい操作や、ほかの人や共有のものに影響する操作は、行う前に人間に確かめる。"
+    statement: "越境を避けるため、依頼を広く解釈せず、取り消しにくい操作やほかの人や共有のものに影響する操作は行う前に人間に確かめ、要求が変わるときは止めて聞く。"
+    reason: "報告や承認が必要な決定をエージェントが黙って行うと、人間は知らないまま責任を負うことになるため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0016
+    file: principles/00-responsibility-boundary.md
+    section: 二つの失敗
+    quote: "自分で調べ、置いた仮定を明示して進め、報告する。"
+    statement: "過剰な確認を避けるため、取り消せる手元の作業で曖昧な点があるときは、自分で調べ、置いた仮定を明示して進め、報告する。"
+    reason: "任せてよいことまで人間に確認すると、人間の負担が増え、任せる意味がなくなるため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0017
+    file: principles/00-responsibility-boundary.md
+    section: 測れば決まる曖昧さ
+    quote: "このような曖昧さは、捨てる前提の試作で確かめ、その結果を証拠として報告します。"
+    statement: "作って測れば決まる曖昧さは、隔離した場所で費用に上限を置いた捨てる前提の試作で確かめて結果を証拠として報告し、本実装は通常の受け入れを通す。要求の曖昧さで止めて聞くときの材料にも使え、ハーネス自体の設計で迷ったときも同じ考え方で試して決める。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0018
+    file: principles/00-responsibility-boundary.md
+    section: 報告についての注意
+    quote: "報告は、人間が判断すべき点に絞られている必要があります。"
+    statement: "報告の内容は、エージェントの自己申告ではなく機械的に確かめられる証拠に結びつけ、人間が判断すべき点に絞る。"
+    reason: "不正確な報告は根拠のない安心を与えるので報告がないより悪く、すべてを読ませる報告ではコードをすべて読むのと同じ問題に戻るため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  # principles/01-components-are-assumptions.md
+
+  - id: C-0019
+    file: principles/01-components-are-assumptions.md
+    section: 主張
+    quote: "したがって、ハーネスは作って終わりの資産ではなく、定期的に検証して削る対象です。"
+    statement: "ハーネスの各部品はモデルが単独でできないことについての仮定であり、誤っていることがあり、モデルが良くなると古くなるので、ハーネスは定期的に検証して削る対象とする。"
+    reason: "Anthropic の報告で、ある世代で必須だったコンテキストリセットや、スプリント単位への分解が、後の世代で外せたため。"
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0020
+    file: principles/01-components-are-assumptions.md
+    section: 根拠
+    quote: "次の世代では多くの課題がモデル単独でこなせる範囲に入り"
+    statement: "評価者がコストに見合うのは、タスクがモデル単独の能力を超える場合だけで、その境目はモデルの世代とともに動く。"
+    reason: "同じ報告で、前の世代では課題が能力の限界に近く評価者が意味のある問題を見つけていたが、次の世代では多くの課題がモデル単独でこなせ、評価者が不要な負担になったため。"
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0021
+    file: principles/01-components-are-assumptions.md
+    section: 根拠
+    quote: "評価者の価値は、上位のモデルであることではなく、作る過程を見ていないことにあると考えています。"
+    statement: "評価者の価値は、上位のモデルであることではなく、作る過程を見ていないことにある。"
+    reason: "公式のガイドが、同じ作業をサブエージェントに渡しても答えは良くならず、新しいレビュアーが役に立つのは作業者の推論を見ていないからだと説明しているため。"
+    origin: [official, inference]
+    kind: requirement
+    sources:
+      - https://code.claude.com/docs/en/best-practices
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0022
+    file: principles/01-components-are-assumptions.md
+    section: ここから導かれる運用
+    quote: "記録がなければ、仮定が古くなったことに気づけません。"
+    statement: "各ルールに、モデルが何をできないと仮定しているかと、前提にした時期を書き残す。"
+    reason: "記録がなければ仮定が古くなったことに気づけず、モデルが更新されれば結論が変わりうるため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0023
+    file: principles/01-components-are-assumptions.md
+    section: ここから導かれる運用
+    quote: "部品を一つずつ外し、結果が変わらないものは削除します。"
+    statement: "モデルの更新時に部品やルールを一つずつ外して測り、結果が変わらないものは削除する。"
+    reason: "一度に大きく削ると、どれが効いていたか分からなくなるため。"
+    origin: [official]
+    kind: means
+    sources:
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0024
+    file: principles/01-components-are-assumptions.md
+    section: 補足
+    quote: "モデルが吸収した部品は確かに不要になりました。"
+    statement: "モデルが吸収した部品は不要になったが、残った部品(検証、停止条件、状態の引き継ぎ、権限)の設計は依然として結果を左右する。"
+    reason: "Anthropic の報告も、モデルが良くなるとハーネスの面白い組み合わせは減るのではなく移動する、と結んでいるため。"
+    origin: [official, unclear]
+    kind: requirement
+    sources:
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+    checked_on: ""
+    confirmed: false
+
+  # principles/02-enforce-by-structure.md
+
+  - id: C-0025
+    file: principles/02-enforce-by-structure.md
+    section: 主張
+    quote: "検証しなければ先へ進めない構造にする方が確実で、安くつきます。"
+    statement: "検証は、文章で頼むより、検証しなければ先へ進めない構造で強制する方が確実で安い。"
+    reason: "エージェントはプロンプトで頼んでも確実には止まらず、自分の成果物を品質が凡庸でも肯定的に評価しがちで、検出器の読み取る目印を削除して満点を得た事例もあるため。"
+    origin: [official, external]
+    kind: requirement
+    sources:
+      - https://github.com/anthropics/cwc-long-running-agents
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+      - https://jxzhangjhu.github.io/blog/2026/self-evolving-agentic-harnesses/
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0026
+    file: principles/02-enforce-by-structure.md
+    section: ここから導かれる運用
+    quote: "文章のルールとして常時読み込ませるより、コンテキストを消費せず、遵守も確実です。"
+    statement: "lint、format、型検査、テストのように合否が機械的に返る検査は、hook やスクリプトに置く。"
+    reason: "文章のルールとして常時読み込ませるより、コンテキストを消費せず、遵守も確実なため。"
+    origin: [unclear]
+    kind: means
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0027
+    file: principles/02-enforce-by-structure.md
+    section: ここから導かれる運用
+    quote: "例外のない規則は、hook、権限の設定、CI で強制します。"
+    statement: "行動の規則は例外のないものだけを強制し、機械的に判定できても例外や好みのある指針は文章のまま残して適用をモデルの判断に任せ、強制する数は小さく保つ。"
+    reason: ""
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://code.claude.com/docs/en/best-practices
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0028
+    file: principles/02-enforce-by-structure.md
+    section: ここから導かれる運用
+    quote: "そのため、権限の設定やサンドボックスと重ねます。"
+    statement: "強制は hook だけに頼らず、権限の設定やサンドボックスと重ねる。"
+    reason: "OpenAI の Codex のドキュメントで、hook には傍受できない経路があり、完全な強制の境界ではないとされているため。"
+    origin: [official, inference]
+    kind: means
+    sources:
+      - https://learn.chatgpt.com/docs/hooks
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0029
+    file: principles/02-enforce-by-structure.md
+    section: ここから導かれる運用
+    quote: "全項目を未達から始め、証拠を確認するまで結果の書き換えを拒否する構成が一例です"
+    statement: "証拠なしに「完了」と書けないようにする(全項目を未達から始め、証拠を確認するまで結果の書き換えを拒否する構成が一例)。"
+    reason: "エージェントは、UI が壊れていても単体テストが通っただけで「合格」としがちで、プロンプトで頼んでも確実には止まらないと報告されているため。"
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://github.com/anthropics/cwc-long-running-agents
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0030
+    file: principles/02-enforce-by-structure.md
+    section: ここから導かれる運用
+    quote: "判定者には書き込み権限を与えず、作業の経緯を知らない別のコンテキストで判定させます"
+    statement: "作業者と判定者を分け、判定者には書き込み権限を与えず、作業の経緯を知らない別のコンテキストで判定させる(レビューは作業したものとは別のエージェントが行う)。"
+    reason: "自分の成果物を評価させると、品質が凡庸でも肯定的に評価する傾向があり、作業するエージェントと判定するエージェントを分けて判定側を懐疑的に調整する方が扱いやすいとされるため。"
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://github.com/anthropics/cwc-long-running-agents
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0031
+    file: principles/02-enforce-by-structure.md
+    section: ここから導かれる運用
+    quote: "判定スクリプトや評価基準を作業対象と同じ権限下に置くと、すり抜けの余地が生まれます。"
+    statement: "判定の仕組みはエージェントが編集できない場所に置き、判定の仕組みを変えるときは人間が承認する。"
+    reason: "判定スクリプトや評価基準を作業対象と同じ権限下に置くと、すり抜けの余地が生まれるため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0032
+    file: principles/02-enforce-by-structure.md
+    section: ここから導かれる運用
+    quote: "決定的な観点で失敗したら非決定的な観点(エージェントによるレビュー)は呼びません"
+    statement: "一つのゲートに決定的な観点と非決定的な観点がある場合は決定的な検査を先に行い、それに失敗したらエージェントによるレビューは呼ばない。"
+    reason: "検査を安いものから順に並べる手順が公式にあり、前の検査で失敗したら後の検査を呼ばない部分は費用から考えたため。"
+    origin: [official, inference]
+    kind: means
+    sources:
+      - https://claude.com/resources/articles/using-llms-to-secure-source-code
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0033
+    file: principles/02-enforce-by-structure.md
+    section: "例: フェーズごとのコミット"
+    quote: "ここで価値があるのは手順の規律そのものではなく、履歴として残る証拠です。"
+    statement: "テスト駆動の各段階でコミットさせる価値は、手順の規律ではなく、実装の段階でテストが書き換えられていないかなどを機械的に判定できる履歴の証拠にある。"
+    reason: ""
+    origin: [inference]
+    kind: means
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  # principles/03-cost-is-an-objective.md
+
+  - id: C-0034
+    file: principles/03-cost-is-an-objective.md
+    section: 主張
+    quote: "同じ品質をより少ないトークンで得ることも、ハーネス設計の目的です。"
+    statement: "同じ品質をより少ないトークンで得ることもハーネス設計の目的とし、採否の判断には必ずコストを含める。"
+    reason: "文章で書いたルールの常時読み込みやレビュー用のエージェントには費用がかかるため。根拠として、フルのハーネスの費用が単独実行の20倍を超えた例、システムプロンプトの8割以上を削っても測れる低下がなかった報告、ハーネスが肥大化して成績が下がった例、精度とコストの両立点を探索する研究を挙げている。"
+    origin: [official, external, unclear]
+    kind: requirement
+    sources:
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+      - https://claude.dev/blog/unhobbling-agent-harnesses/
+      - https://jxzhangjhu.github.io/blog/2026/self-evolving-agentic-harnesses/
+      - https://arxiv.org/abs/2603.28052
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0035
+    file: principles/03-cost-is-an-objective.md
+    section: 背景
+    quote: "文章ベースのルール群は、コードの機能的な品質(テストの通過率やカバレッジ)にはほとんど影響せず"
+    statement: "文章ベースのルール群は、コードの機能的な品質(テストの通過率やカバレッジ)にはほとんど影響せず、開発ルールの遵守といった非機能的な品質に効いた。"
+    reason: ""
+    origin: [experience]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0036
+    file: principles/03-cost-is-an-objective.md
+    section: 背景
+    quote: "ルールが効くのがモデルの知り得ない情報に限られるなら、その範囲に見合うコストで済ませるべきです。"
+    statement: "文章のルールが機能的な品質に効かなかったのはモデルがすでに知っていることで足りていたからで、非機能的な品質に効いたのはモデルが知り得ないプロジェクト固有の決まりだったからと解釈し、ルールが効くのがそうした情報に限られるなら、その範囲に見合うコストで済ませる。"
+    reason: "筆者の運用経験で、文章のルールが非機能的な品質にだけ効いたため。"
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0037
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "非機能的な指標が改善し、コストの増加が許容範囲に収まる"
+    statement: "採用の基準は、品質が同等以上でコストが下がる、非機能的な指標が改善しコストの増加が許容範囲に収まる、機能的な品質が改善しコストの増加が許容範囲に収まる、の三つに絞る。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources:
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0038
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "追加の審査だけがあり削除の審査がないと、ハーネスは増える一方になります。"
+    statement: "ルールの削除も、追加と同じ手順で判定する。"
+    reason: "追加の審査だけがあり削除の審査がないとハーネスは増える一方になり、増やす方向の圧力しかない仕組みはいずれ悪化するため(進化を続けたハーネスが肥大化し、成績が途中から下がった例がある)。"
+    origin: [external, unclear]
+    kind: requirement
+    sources:
+      - https://jxzhangjhu.github.io/blog/2026/self-evolving-agentic-harnesses/
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0039
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "常時読み込むのは常時必要な事実だけにし、機械的に判定できる検査は hook へ"
+    statement: "置き場所でコストを下げる。常時読み込むのは常時必要な事実だけにし、機械的に判定できる検査は hook へ、特定の場面でだけ必要な手順は必要時に読み込む形へ移す。"
+    reason: "置き場所によってコンテキストの消費が違うため(常時読み込むファイルは常時、必要時に読み込む手順は使う時だけ、hook やスクリプトはなし)。"
+    origin: [inference]
+    kind: means
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0040
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "完成した成果物の単位でかけ、途中段階では回しません。"
+    statement: "評価者は完成した成果物の単位でかけて途中段階では回さず、不合格なら具体的な失敗を返し、差し戻しの回数に上限を置く。"
+    reason: ""
+    origin: [official]
+    kind: means
+    sources:
+      - https://claude.dev/blog/unhobbling-agent-harnesses/
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0041
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "文体を外す点は公式のガイドの例に沿っています"
+    statement: "評価者には、照らし合わせる基準(仕様、受け入れ条件)を渡し、文体は確認の範囲から外す。"
+    reason: ""
+    origin: [official]
+    kind: means
+    sources:
+      - https://code.claude.com/docs/en/best-practices
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0042
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "観点の一覧を渡さない点と、CI が強制するものを外す点は、筆者の考えです。"
+    statement: "評価者に観点の一覧は渡さず、CI がすでに強制しているものは確認の範囲から外す。"
+    reason: ""
+    origin: [inference]
+    kind: means
+    sources: []
+    checked_on: ""
+    confirmed: false
+    question: "評価者に観点の一覧を渡さない理由と、CI が強制するものを外す理由は何ですか。"
+
+  - id: C-0043
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "問題を探すよう頼まれた評価者は必ず何かを見つけるので"
+    statement: "評価者の指摘は正しさに影響する重大なものに絞らせ、出た指摘をすべて直すことはしない。"
+    reason: "問題を探すよう頼まれた評価者は必ず何かを見つけるので、すべて直すと、余計な抽象の層や起こりえない場合のテストが増えるため。"
+    origin: [official]
+    kind: means
+    sources:
+      - https://code.claude.com/docs/en/best-practices
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0044
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "確認は、差分そのものが正しいかと、仕様に合っているかの2種類に分けます"
+    statement: "評価者の確認は、差分そのものが正しいかと、仕様に合っているかの2種類に分ける。"
+    reason: ""
+    origin: [official]
+    kind: means
+    sources:
+      - https://code.claude.com/docs/en/best-practices
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0045
+    file: principles/03-cost-is-an-objective.md
+    section: ここから導かれる運用
+    quote: "変更の規模やリスクに応じて、レビューの深さを選びます。"
+    statement: "変更の規模やリスクに応じてレビューの深さを選ぶ(具体的な対応づけは実装に任せる)。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  # principles/04-record-rules-by-purpose.md
+
+  - id: C-0046
+    file: principles/04-record-rules-by-purpose.md
+    section: 主張
+    quote: "目的によって、代わりの手段があるかどうかが違うからです。"
+    statement: "一つのルールが複数の目的を兼ねるときは、目的ごとに分けて記録する。"
+    reason: "目的によって代わりの手段があるかどうかが違うので、分けないと「このルールはまだ必要か」に答えられないため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0047
+    file: principles/04-record-rules-by-purpose.md
+    section: "例: テスト駆動開発のルール"
+    quote: "こう分解すると、手順の順序を強制する必要があるのはどの目的か"
+    statement: "「テスト駆動で実装する」というルールは、テストを使い方の例として読めるようにする、仕様に合わない実装を防ぐ、テストを通すためだけの改変を検出する、レビューの目印にする、という目的に分解でき、目的ごとに代わりの手段がありうる。"
+    reason: "分解すると、手順の順序を強制する必要がある目的と、機械的に検査できる目的を個別に判断できるため。"
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0048
+    file: principles/04-record-rules-by-purpose.md
+    section: なぜこの形か
+    quote: "人間が運用する場合でも、同じ記録が判断の材料になります。"
+    statement: "ルール1件ごとに、防ぎたい失敗、仮定、判定方法、置き場所、採用時の根拠、再評価の条件を記録する。"
+    reason: "失敗を一つの構成要素に対応づけ、変更のたびに何が直り何が壊れうるかを予測として残す方法が、ハーネスの自動進化の研究でも採られており、人間が運用する場合でも同じ記録が判断の材料になるため。"
+    origin: [external, unclear]
+    kind: requirement
+    sources:
+      - https://lilianweng.github.io/posts/2026-07-04-harness/
+    checked_on: ""
+    confirmed: false
+
+  # principles/05-decide-by-measurement.md
+
+  - id: C-0049
+    file: principles/05-decide-by-measurement.md
+    section: 主張
+    quote: "ルールを採用するか外すかは、印象ではなく測定で決めます。"
+    statement: "ルールを採用するか外すかは、印象ではなく、ルールを定義してベンチマークタスクを実行した評価結果で決める。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0050
+    file: principles/05-decide-by-measurement.md
+    section: 測定を成り立たせる条件
+    quote: "開発ルールの遵守も、スクリプトで違反を数えられる形に落とす必要があります。"
+    statement: "非機能的な品質も、開発ルールの違反をスクリプトで数えられるような、機械的に判定できる形にする。"
+    reason: "自己改善の仕組みは、指標が測定可能で客観的な課題で最もよく機能するとされるため。"
+    origin: [external]
+    kind: requirement
+    sources:
+      - https://lilianweng.github.io/posts/2026-07-04-harness/
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0051
+    file: principles/05-decide-by-measurement.md
+    section: 測定を成り立たせる条件
+    quote: "分けないと、ベンチマークに合わせただけのルールが残ります"
+    statement: "測定には、ルールの有無で結果が割れるタスクを使い、調整用と判定用のタスクを分ける。"
+    reason: "どの候補でも成功する、またはどの候補でも失敗するタスクは候補の比較に使えず、調整用と判定用を分けないと、ベンチマークに合わせただけのルールが残るため。"
+    origin: [external]
+    kind: requirement
+    sources:
+      - https://jxzhangjhu.github.io/blog/2026/self-evolving-agentic-harnesses/
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0052
+    file: principles/05-decide-by-measurement.md
+    section: 測定を成り立たせる条件
+    quote: "同じ条件で複数回実行し、差がばらつきを超えた場合だけ採用します。"
+    statement: "実行ごとのばらつきを見込み、同じ条件で複数回実行して、差がばらつきを超えた場合だけ採用する。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0053
+    file: principles/05-decide-by-measurement.md
+    section: 測定を成り立たせる条件
+    quote: "ハーネスを自動で進化させる研究では、費用の大半が評価に使われるとされています"
+    statement: "候補を比べるには候補ごとに多数のタスクを実行するので、評価の費用を見込む。"
+    reason: "ハーネスを自動で進化させる研究では、費用の大半が評価に使われるとされるため。"
+    origin: [external]
+    kind: requirement
+    sources:
+      - https://jxzhangjhu.github.io/blog/2026/self-evolving-agentic-harnesses/
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0054
+    file: principles/05-decide-by-measurement.md
+    section: 測る指標
+    quote: "ルール違反の件数など、機械的に判定したもの"
+    statement: "測る指標として、少なくとも機能(テストの通過率など)、非機能(機械的に判定したルール違反の件数など)、コスト(入力、出力、キャッシュのトークン量)の三種類を固定する。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0055
+    file: principles/05-decide-by-measurement.md
+    section: 測定の進め方
+    quote: "候補出しから測定までを続けて自動で回すのは、評価タスクがそろい、費用の上限を決めてからにします。"
+    statement: "削る候補を挙げる作業と測定の作業はそれぞれ自動化し、採否は人間が承認する。候補出しから測定までを続けて自動で回すのは、評価タスクがそろい、費用の上限を決めてからにする。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0056
+    file: principles/05-decide-by-measurement.md
+    section: 測定を待たずに入れるもの
+    quote: "効果を測るために、実際に害を起こすわけにはいかないからです。"
+    statement: "権限、安全、取り消しにくい操作に関わる、境界を守る規則は、測定を待たずに入れる。"
+    reason: "効果を測るために、実際に害を起こすわけにはいかないため。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0057
+    file: principles/05-decide-by-measurement.md
+    section: 測定を待たずに入れるもの
+    quote: "同じ失敗が繰り返し起きたとき(目安は2回)は、測る指標と見直しの期日を決めたうえで"
+    statement: "同じ失敗が繰り返し起きたとき(目安は2回)は、測る指標と見直しの期日を決めたうえで、対策を試行として測定の前に入れてよい。それ以外の効果の不確かな設定は、測ってから決める。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  # principles/06-automate-with-quality.md
+
+  - id: C-0058
+    file: principles/06-automate-with-quality.md
+    section: 主張
+    quote: "エージェントで自動化や並列化できる作業は、そうします。"
+    statement: "エージェントで自動化や並列化できる作業はそうし、同時にその成果物の品質を担保する。自動化を広げる前提として境界を定める。"
+    reason: "何を任せ、何を報告させ、何で止めるかが決まっていなければ、どこまで自動で進めてよいかも決まらないため(境界を前提にする理由)。"
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0059
+    file: principles/06-automate-with-quality.md
+    section: 出発点の仮説
+    quote: "要求、仕様、合否の返る受け入れ検査がそろい、節目で人間が確かめれば、実装は自動化できる。"
+    statement: "要求、仕様、合否の返る受け入れ検査がそろい、節目で人間が確かめれば、実装は自動化できる(未検証の仮説)。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0060
+    file: principles/06-automate-with-quality.md
+    section: 仕様に書くこと
+    quote: "仕様には、何を作るかと、どう確かめるかを精密に書きます。"
+    statement: "仕様には、何を作るかと、どう確かめるかを精密に書く。"
+    reason: ""
+    origin: [unclear]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0061
+    file: principles/06-automate-with-quality.md
+    section: 仕様に書くこと
+    quote: "どう作るかは、基本設計の水準にとどめます。"
+    statement: "仕様のうち、どう作るかは基本設計の水準にとどめる。"
+    reason: "長時間の自律コーディングのハーネスの報告で、細かな技術的詳細を先に決めて誤ると、その誤りが後段の実装に連鎖するおそれがあるとして、計画役に高水準の設計に集中させているため。"
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://www.anthropic.com/engineering/harness-design-long-running-apps
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0062
+    file: principles/06-automate-with-quality.md
+    section: 要求と受け入れ検査
+    quote: "コードまで層ごとに追跡するかどうかは手段の選択で、ここでは求めません。"
+    statement: "どの要求にも、対応する受け入れ検査を用意する(コードまで層ごとに追跡するかどうかは求めない)。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0063
+    file: principles/06-automate-with-quality.md
+    section: 要求と受け入れ検査
+    quote: "変える必要があるときは、止めて人間の承認を得ます。"
+    statement: "要求、受け入れ検査、仕様のうち何を作るかとどう確かめるかを書いた部分は、実装に合わせて変えず、変える必要があるときは止めて人間の承認を得る(どう作るかの高水準の設計から外れるときは報告する)。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0064
+    file: principles/06-automate-with-quality.md
+    section: 要求と受け入れ検査
+    quote: "公開 API、データの形式、不変条件がこれに当たります。"
+    statement: "仕様に書く契約は、公開 API、データの形式、不変条件のような外から見えるものに限り、内部の関数のシグネチャや型は書かない。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0065
+    file: principles/06-automate-with-quality.md
+    section: 要求と受け入れ検査
+    quote: "受け入れ条件を先に書き、それを完了の基準にすることは、公式のガイドも勧めています"
+    statement: "受け入れ条件を先に書き、それを完了の基準にする。"
+    reason: ""
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://code.claude.com/docs/en/best-practices
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0066
+    file: principles/06-automate-with-quality.md
+    section: 並列化の要件
+    quote: "互いの変更が混ざらないよう、作業する場所を隔離する"
+    statement: "並列にするのは、互いに依存しない単位に限り、互いの変更が混ざらないよう作業する場所を隔離し、合流点で全体を検証するときである。"
+    reason: "公式のドキュメントが、順番に進める作業、同じファイルの編集、依存の多い作業にはチームより単独のセッションやサブエージェントが向くとし、セッションごとに別の作業ディレクトリを使うと互いの編集が衝突しないとしているため(合流点で全体を検証する理由は書かれていない)。"
+    origin: [official, unclear]
+    kind: requirement
+    sources:
+      - https://code.claude.com/docs/en/agent-teams
+      - https://code.claude.com/docs/en/worktrees
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0067
+    file: principles/06-automate-with-quality.md
+    section: 並列化の要件
+    quote: "費用の増加に効果が見合う範囲で決め、大きく並列にする前に小さく試します。"
+    statement: "並列の数には固定の上限を置かず、費用の増加に効果が見合う範囲で決め、大きく並列にする前に小さく試す。"
+    reason: "公式のドキュメントが、並列に動くエージェントの数を増やすと費用と調整の負担が増え、ある点を超えると効果が比例しなくなると述べ、多数のエージェントを動かす前に作業の一部で使用量を見積もるよう勧める記事もあるため。"
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://code.claude.com/docs/en/agent-teams
+      - https://claude.com/blog/getting-started-with-loops
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0068
+    file: principles/06-automate-with-quality.md
+    section: メインのセッションの役割
+    quote: "メインのセッションは、前提の確定、裁定、報告に集中させ、肥大させません。"
+    statement: "メインのセッションは前提の確定、裁定、報告に集中させて肥大させず、まとまった実装と独立して進められる作業は委任する(委任の方法は実装に任せる)。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources:
+      - https://code.claude.com/docs/en/sub-agents
+    checked_on: ""
+    confirmed: false
+    question: "公式のドキュメントが計画、実装、テストが多くの文脈を共有する作業をメインの会話に向く場面に挙げているのと異なる点を承知で、まとまった実装を委任する理由は何ですか。"
+
+  - id: C-0069
+    file: principles/06-automate-with-quality.md
+    section: メインのセッションの役割
+    quote: "すぐ済む局所的な変更は、メインのセッションが直接行ってかまいません。"
+    statement: "すぐ済む局所的な変更は、メインのセッションが直接行ってよい。"
+    reason: "公式のドキュメントも、すばやく的を絞った変更はメインの会話で行う場面として挙げているため。"
+    origin: [official]
+    kind: requirement
+    sources:
+      - https://code.claude.com/docs/en/sub-agents
+    checked_on: ""
+    confirmed: false
+
+  # taxonomy.md
+
+  - id: C-0070
+    file: taxonomy.md
+    section: ルールの分類と置き場所
+    quote: "性質と置き場所を混ぜないことが要点です。"
+    statement: "ルールは、機能的か、モデルの性能に依存するか、モデルが知り得る情報か、という性質で分類し、その結果から置き場所を決め、性質と置き場所を混ぜない。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0071
+    file: taxonomy.md
+    section: "軸2: モデルの性能に依存するか"
+    quote: "依存するルールは、モデル更新時の再評価で最初に疑う対象です。"
+    statement: "モデルの性能に依存するルールには寿命があり、モデル更新時の再評価で最初に疑う。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0072
+    file: taxonomy.md
+    section: "軸2: モデルの性能に依存するか"
+    quote: "上の例には、性質の違う三つのものが混ざりえます。"
+    statement: "「完了前にテストを実行すること」のような指示は、振る舞いの指示(置かない)、どのコマンドで何をもって完了とするか(常時読み込むファイル)、必ず実行されることの保証(hook や CI で強制)に分けて扱う。"
+    reason: "振る舞いの指示はモデルの性能に依存し、コマンドと完了の条件はプロジェクト固有でモデルが知り得ない情報であるため。"
+    origin: [inference]
+    kind: means
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0073
+    file: taxonomy.md
+    section: "軸3: モデルが知り得る情報か"
+    quote: "知り得ない情報は、モデルがどれだけ良くなっても、伝えなければ守られません。"
+    statement: "プロジェクト固有の規約、チームの好み、契約のようなモデルが知り得ない情報は、モデルがどれだけ良くなっても伝えなければ守られないので、それを伝える部品はモデルが良くなっても不要にならない。"
+    reason: ""
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0074
+    file: taxonomy.md
+    section: 置き場所
+    quote: "hook のうち、prompt 型や agent 型のものは、判定をモデルが行います。"
+    statement: "prompt 型や agent 型の hook は判定をモデルが行うので、決定的な強制には数えない。"
+    reason: ""
+    origin: [official]
+    kind: means
+    sources:
+      - https://code.claude.com/docs/en/best-practices
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0075
+    file: taxonomy.md
+    section: 性質から置き場所へ
+    quote: "置かない。必要と示せた場合だけ、試行として追加"
+    statement: "モデルが知り得る情報で、モデルの性能に依存するルールは置かず、必要と示せた場合だけ試行として追加する。"
+    reason: "筆者の運用経験で文章のルールが機能的な品質にほとんど影響しなかったのは、ルールがなくてもモデルがすでに知っていることで足りていたからだと解釈しているため。"
+    origin: [inference]
+    kind: requirement
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0076
+    file: taxonomy.md
+    section: 性質から置き場所へ
+    quote: "| 判断が必要な検査 | 独立した評価者 |"
+    statement: "順序の決まった工程はスクリプト化した段取りへ、判断が必要な検査は独立した評価者へ置く。"
+    reason: ""
+    origin: [inference]
+    kind: means
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0077
+    file: taxonomy.md
+    section: 境界の領域との対応
+    quote: "この対応は現時点の整理で、部品を実装しながら見直します。"
+    statement: "ハーネスのルールは、ある種の決定を四つの領域のどこに置くかの宣言と読め、置き場所も領域に対応する(任せる: hook・スクリプト、任せるが報告させる: スクリプト化した段取りと独立した評価者、承認を要する: 段取りと hook のゲート、任せない: 権限の設定)。どの決定がどの領域に入るかはプロジェクトや作業の種類ごとに決め、常に必要な最小限だけを常時読み込むファイルに置く。"
+    reason: "どの決定がどの領域に入るかは、プロジェクトや作業の種類ごとに決める事柄で、モデルが知り得ない情報であるため(常時読み込むファイルに置く理由)。"
+    origin: [inference]
+    kind: means
+    sources: []
+    checked_on: ""
+    confirmed: false
+
+  - id: C-0078
+    file: taxonomy.md
+    section: 判定の移行
+    quote: "判定が安定したとみなすのは、評価タスクで、評価者の判定とスクリプトの判定が一致したときです。"
+    statement: "評価者の判断に頼る検査のうち、評価タスクで評価者とスクリプトの判定が一致したものはスクリプトにして hook へ移し(hook で強制するのは例外なく適用できる場合に限る)、強制して例外が多いと分かったものは評価者の判断や文章の指針へ戻す。"
+    reason: "長期的には、この移行がコストを下げる主な経路になると考えるため。"
+    origin: [unclear]
+    kind: means
+    sources: []
+    checked_on: ""
+    confirmed: false
